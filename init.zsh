@@ -45,12 +45,16 @@ p6df::modules::codex::aliases::init() {
 #
 # Function: p6df::modules::codex::home::symlinks()
 #
-#  Environment:	 HOME P6_DFZ_SRC_P6M7G8_DOTFILES_DIR
+#  Environment:	 HOME
 #>
 ######################################################################
 p6df::modules::codex::home::symlinks() {
 
-  p6_file_symlink "$P6_DFZ_SRC_P6M7G8_DOTFILES_DIR/p6df-codex/share/codex" "$HOME/.codex"
+  # ~/.codex must be a real directory: codex writes auth.json there and
+  # that must never end up inside a repo tree.  Link individual tracked
+  # config files from share/codex into it, never the whole folder.
+  # (none are tracked today)
+  p6_dir_mk "$HOME/.codex"
 
   p6_return_void
 }
